@@ -8444,8 +8444,8 @@ proc parseblobdiffline {ids line} {
             if {[string index $fname 0] eq "\""} {
                 set fname [lindex $fname 0]
             }
-            set fname [convertfrom utf-8 $fname]
-            set i [lsearch -exact $treediffs($ids) $fname]
+            set decoded_fname [convertfrom utf-8 $fname]
+            set i [lsearch -exact $treediffs($ids) $decoded_fname]
             if {$i >= 0} {
                 setinlist difffilestart $i $curdiffstart
             }
